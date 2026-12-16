@@ -57,14 +57,14 @@
   :where(.wheel) {
     
     &#main {
-    top: 20%;
+    top: 20% !important;
     left: 10%;
     width: 80%;
     
     }
       
     &#sandouiche, &#burger, &#pates {
-      top: 20%;
+      top: 30% !important;
       width: 60%;
       height: 40%;
       margin-left: -15%;
