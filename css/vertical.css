@@ -1,0 +1,5 @@
+@media screen and (width < 1000px) {
+  #support {
+    visibility: hidden;
+  }
+}
