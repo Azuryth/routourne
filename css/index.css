@@ -73,7 +73,7 @@ a {
 
 #arroser {
   visibility: hidden; /*switch*/
-  height: 250%;
+  height: 120%;
   width: 100%;
   overflow: hidden;
   position: absolute;
