@@ -13,7 +13,7 @@ function documentReady()
 	}
 
 	function createSnows() {
-		var container = $("#snow-animation-container");
+		var container = $("#snow");
 
 		for (var i = 0; i < MAX_SNOW; i++) {
 			var appendItem	= getRandomItem(i);
