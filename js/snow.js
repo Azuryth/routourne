@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
-	const SNOWFLAKE_COUNT = 200; // Total number of snowflakes
+	const SNOWFLAKE_COUNT = 160; // Total number of snowflakes
 	const MIN_SIZE = 2; // Minimum snowflake size (in pixels)
-	const MAX_SIZE = 8; // Maximum snowflake size (in pixels)
+	const MAX_SIZE = 9; // Maximum snowflake size (in pixels)
 	const MIN_DURATION = 9; // Minimum time to fall (in seconds) - faster fall
 	const MAX_DURATION = MIN_DURATION*2; // Maximum time to fall (in seconds) - slower fall
 	const SIDE_DRIFT_FACTOR = 0.8; // Controls the maximum side-to-side drift (higher is more drift)
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		const size = Math.random() * (MAX_SIZE - MIN_SIZE) + MIN_SIZE;
 		const duration = Math.random() * (MAX_DURATION - MIN_DURATION) + MIN_DURATION;
 		const startX = Math.random() * 100; // Starting X position as percentage
-		const blur = (MAX_SIZE - size) /2;
+		const blur = (MAX_SIZE - size) /3;
 	
 		const flake = document.createElement("div");
 		flake.classList.add("snowflake");
