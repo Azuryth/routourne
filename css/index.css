@@ -106,7 +106,7 @@ a {
   height: 100%;
   overflow: hidden;
   visibility: hidden;
-  z-index: 2;
+  z-index: 1;
 }
 
 .snowflake {
