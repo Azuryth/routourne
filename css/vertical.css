@@ -58,7 +58,7 @@
   :where(.wheel) {
     
     &#main {
-    top: 20% !important;
+    margin-top: 20%;
     left: 10%;
     width: 80%;
     
