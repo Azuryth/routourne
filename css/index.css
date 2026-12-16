@@ -100,10 +100,32 @@ a {
 
 #snow {
   position: fixed;
+  top: 0;
+	left: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
   visibility: hidden;
+  z-index: 2;
+}
+
+.snowflake {
+	position: absolute;
+	background-color: #fff;
+	border-radius: 50%;
+	opacity: 0.8;
+	animation: fall linear infinite;
+	filter: blur(0.5px); /* Soften the edges for realism */
+}
+
+/* Keyframes for the falling animation */
+@keyframes fall {
+	0% {
+		transform: translateY(-10vh); /* Start above the viewport */
+	}
+	100% {
+		transform: translateY(100vh); /* Fall to the bottom of the viewport */
+	}
 }
 
 #noel {
