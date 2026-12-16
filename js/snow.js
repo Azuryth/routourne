@@ -8,7 +8,7 @@ const SIDE_DRIFT_FACTOR = 1; // Controls the maximum side-to-side drift (higher 
 
 // --- END OF VARIABLES ---
 
-const snowContainer = document.querySelector(".snow");
+const snowContainer = document.querySelector("#snow");
 const flakes = [];
 
 /**
