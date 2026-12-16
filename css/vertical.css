@@ -1,6 +1,7 @@
 @media screen and (width < 1000px) {
   body {
     flex-flow: column wrap;
+    min-height: 140vw !important;
   }
   
   .led, .led:before, .led:after {
