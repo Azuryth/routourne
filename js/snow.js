@@ -66,6 +66,8 @@ document.addEventListener('DOMContentLoaded', function () {
 	for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
 		flakes.push(createSnowflake());
 	}
-});
 	// 2. Start the animation loop for the side drift
 	updateSnowfall();
+});
+	
+	
