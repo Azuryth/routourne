@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded', function () {
 	const MIN_DURATION = 9; // Minimum time to fall (in seconds) - faster fall
 	const MAX_DURATION = MIN_DURATION*2; // Maximum time to fall (in seconds) - slower fall
 	const SIDE_DRIFT_FACTOR = 0.8; // Controls the maximum side-to-side drift (higher is more drift)
+
+	let date = new Date();
+    let day = date.getDate();
+    let month = date.getMonth() + 1;
 		
 	const snowContainer = document.querySelector("#snow");
 	const flakes = [];
