@@ -1,81 +1,113 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const snowContainer = document.querySelector(".snow-container");
+$(document).ready(documentReady);
 
-    const particlesPerThousandPixels = 0.1;
-    const fallSpeed = 1.25;
-    const pauseWhenNotActive = true;
-    const maxSnowflakes = 200;
-    const snowflakes = [];
+function documentReady()
+{
+	var MAX_SNOW 		= 200;
+	var MAX_SNOW_SIZE 	= 7;
+	var MAX_SNOW_SPEED 	= 1;
 
-    let snowflakeInterval;
-    let isTabActive = true;
+	snowStart();
 
-    function resetSnowflake(snowflake) {
-        const size = Math.random() * 5 + 1;
-        const viewportWidth = window.innerWidth - size; // Adjust for snowflake size
-        const viewportHeight = window.innerHeight;
+	function snowStart() {
+		createSnows();
+	}
 
-        snowflake.style.width = `${size}px`;
-        snowflake.style.height = `${size}px`;
-        snowflake.style.left = `${Math.random() * viewportWidth}px`; // Constrain within viewport width
-        snowflake.style.top = `-${size}px`;
+	function createSnows() {
+		var container = $("#snow-animation-container");
 
-        const animationDuration = (Math.random() * 3 + 2) / fallSpeed;
-        snowflake.style.animationDuration = `${animationDuration}s`;
-        snowflake.style.animationTimingFunction = "linear";
-        snowflake.style.animationName =
-            Math.random() < 0.5 ? "fall" : "diagonal-fall";
+		for (var i = 0; i < MAX_SNOW; i++) {
+			var appendItem	= getRandomItem(i);
+			container.append(appendItem);
 
-        setTimeout(() => {
-            if (parseInt(snowflake.style.top, 10) < viewportHeight) {
-                resetSnowflake(snowflake);
-            } else {
-                snowflake.remove(); // Remove when it goes off the bottom edge
-            }
-        }, animationDuration * 1000);
-    }
+			var animateItem = $(".snow" + String(i));
+			var randomTime 	= Math.random() * MAX_SNOW_SPEED;
+			goAnimate(animateItem, i, randomTime);
+			goAnimate2(animateItem);
+		};
 
-    function createSnowflake() {
-        if (snowflakes.length < maxSnowflakes) {
-            const snowflake = document.createElement("div");
-            snowflake.classList.add("snowflake");
-            snowflakes.push(snowflake);
-            snowContainer.appendChild(snowflake);
-            resetSnowflake(snowflake);
-        }
-    }
+		console.log("// Create snows");
+	}
 
-    function generateSnowflakes() {
-        const numberOfParticles =
-            Math.ceil((window.innerWidth * window.innerHeight) / 1000) *
-            particlesPerThousandPixels;
-        const interval = 5000 / numberOfParticles;
+	function goAnimate(item, id, randomTime) {
+		TweenMax.to(item, randomTime, {css:{marginTop:"+=100"}, ease:Linear.easeNone, onComplete:function() { 
 
-        clearInterval(snowflakeInterval);
-        snowflakeInterval = setInterval(() => {
-            if (isTabActive && snowflakes.length < maxSnowflakes) {
-                requestAnimationFrame(createSnowflake);
-            }
-        }, interval);
-    }
+			var topPosition = item.css("margin-top").replace("px","");
 
-    function handleVisibilityChange() {
-        if (!pauseWhenNotActive) return;
+			if (topPosition > $(window).height()) {
+				changePosition(item);
+				randomTime = Math.random() * MAX_SNOW_SPEED;
+				goAnimate(item, id, randomTime);
+			}
+			else {
+				goAnimate(item, id, randomTime);
+			}
+		}});
+	}
 
-        isTabActive = !document.hidden;
-        if (isTabActive) {
-            generateSnowflakes();
-        } else {
-            clearInterval(snowflakeInterval);
-        }
-    }
+	function goAnimate2(item) {
+		var directionTime 	= 1 + Math.floor( Math.random() * 5 );
+		var randomDirection = 1 + Math.floor( Math.random() * 4 );
+		var delayTime		= 1 + Math.floor( Math.random() * 3 );
+		if (randomDirection == 1){
+			TweenMax.to(item, directionTime, {css:{marginLeft:"+=100"}, ease:Linear.easeOut, onComplete:function() {
+				TweenMax.to(item, directionTime, {css:{marginLeft:"-=100"}, delay:delayTime, ease:Linear.easeOut, onComplete:function() { 
+					goAnimate2(item);
+				}});
+			}});
+		}
+		else if(randomDirection == 2)
+		{
+			TweenMax.to(item, directionTime, {css:{marginLeft:"-=100"}, ease:Linear.easeOut, onComplete:function() { 
+				TweenMax.to(item, directionTime, {css:{marginLeft:"+=100"}, delay:delayTime, ease:Linear.easeOut, onComplete:function() { 
+					goAnimate2(item);
+				}});
+			}});
+		}
+		else if(randomDirection == 3)
+		{
+			TweenMax.to(item, directionTime, {css:{marginLeft:"+=100"}, ease:Linear.easeOut, onComplete:function() { 
+				goAnimate2(item);
+			}});
+		}
+		else if(randomDirection == 4)
+		{
+			TweenMax.to(item, directionTime, {css:{marginLeft:"-=100"}, ease:Linear.easeOut, onComplete:function() { 
+				goAnimate2(item);
+			}});
+		}
+	}
 
-    generateSnowflakes();
+	function changePosition(item) {
+		var _width 	= Math.floor( Math.random() * MAX_SNOW_SIZE );
+		var _height = _width;
+		var _blur 	= Math.floor( Math.random() * 5+2 );
+		var _left 	= Math.floor( Math.random() * ($(window).width() - _width) );
+		var _top 	= -$(window).height() + Math.floor( Math.random() * ($(window).height() - _height) );
 
-    window.addEventListener("resize", () => {
-        clearInterval(snowflakeInterval);
-        setTimeout(generateSnowflakes, 1000);
-    });
+		item.css("width", _width);
+		item.css("height", _height);
+		item.css("margin-left", _left);
+		item.css("margin-top", _top);
+		item.css("-webkit-filter", "blur(" + String(_blur) + "px)");
+		item.css("-moz-filter", "blur(" + String(_blur) + "px)");
+		item.css("-o-filter", "blur(" + String(_blur) + "px)");
+		item.css("-ms-filter", "blur(" + String(_blur) + "px)");
+		item.css("filter", "blur(" + String(_blur) + "px)");
+	}
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-});
+	function getRandomItem(id) {
+		var _width 	= Math.floor( Math.random() * MAX_SNOW_SIZE );
+		var _height = _width;
+		var _blur 	= Math.floor( Math.random() * 5+2 );
+		var _left 	= Math.floor( Math.random() * ($(window).width() - _width) );
+		var _top 	= -$(window).height() + Math.floor( Math.random() * ($(window).height() - _height) );
+		var _id 	= id;
+
+		return getSmallSnow(_width, _height, _blur, _left, _top, _id);
+	}
+
+	function getSmallSnow(width, height, blur, left, top, id) {
+		var item = "<div class='snow" + id + "' style='position:absolute; margin-left: " + left + "px; margin-top: " + top + "px; width: " + width + "px; height: " + height + "px; border-radius: 50%; background-color: white; -webkit-filter: blur(" + blur +"px); -moz-filter: blur(" + blur + "px); -o-filter: blur(" + blur + "px); -ms-filter: blur(" + blur + "px); filter: blur(" + blur + "px);'></div>"
+		return item;
+	}
+}
