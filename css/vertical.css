@@ -1,5 +1,44 @@
 @media screen and (width < 1000px) {
+  body {
+    flex-flow: column wrap;
+  }
+  
+  #main {
+    height:   
+  }
+  
   #support {
     visibility: hidden;
   }
+  
+  #arm {
+    visibility: hidden;
+  }
+  
+  #noel {
+    top: 0.5rem;
+  }
+  
+  .S {
+    --size: 0.8rem !important;
+  }
+  
+  .M {
+    --size: 0.9rem !important;
+  }
+  
+  .L {
+    --size: 1rem !important;
+  }
+  
+  .XL {
+    --size: 1.1rem !important;
+  }
+  
+  .ball {
+    &:after {
+      width: 1px !important; 
+    } 
+  }
+  
 }
