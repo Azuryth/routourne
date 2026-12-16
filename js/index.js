@@ -26,23 +26,24 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (month === 12 || (month === 1 && day < 7)) {
-    document.getElementById("noel").style.visibility = "visible";
-    document.getElementById("snow").style.visibility = "visible";
-    document.getElementById("spotlights").style.visibility = "hidden";
-    document.getElementById("sl1").style.animation = "none";
-    document.getElementById("sl2").style.animation = "none";
-    document.getElementById("sl3").style.animation = "none";
-    document.getElementById("sl4").style.animation = "none";
-    document.getElementById("display").style.border =
+      document.title = "La routourne du repas de noël";
+      document.getElementById("noel").style.visibility = "visible";
+      document.getElementById("snow").style.visibility = "visible";
+      document.getElementById("spotlights").style.visibility = "hidden";
+      document.getElementById("sl1").style.animation = "none";
+      document.getElementById("sl2").style.animation = "none";
+      document.getElementById("sl3").style.animation = "none";
+      document.getElementById("sl4").style.animation = "none";
+      document.getElementById("display").style.border =
         "solid rgb(70, 60, 80) 0.2vw";
-    document.body.style.background = "rgb(35, 30, 40)";
-    confettiColors[0] = "#ffffff";
-    confettiColors[1] = "#bf1111";
-    confettiColors[2] = "#08853e";
-    confettiColors[3] = "#d49d06";
+      document.body.style.background = "rgb(35, 30, 40)";
+      confettiColors[0] = "#ffffff";
+      confettiColors[1] = "#bf1111";
+      confettiColors[2] = "#08853e";
+      confettiColors[3] = "#d49d06";
     } else {
-    noAnimation(lights);
-    document.getElementById("snow").style.animationName = "unset";
+      noAnimation(lights);
+      document.getElementById("snow").style.animationName = "unset";
     }
 
     function toggleSupport() {
