@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', function () {
-	const SNOWFLAKE_COUNT = 160; // Total number of snowflakes
+	const SNOWFLAKE_COUNT = 120; // Total number of snowflakes
 	const MIN_SIZE = 2; // Minimum snowflake size (in pixels)
-	const MAX_SIZE = 9; // Maximum snowflake size (in pixels)
+	const MAX_SIZE = 10; // Maximum snowflake size (in pixels)
 	const MIN_DURATION = 9; // Minimum time to fall (in seconds) - faster fall
 	const MAX_DURATION = MIN_DURATION*2; // Maximum time to fall (in seconds) - slower fall
-	const SIDE_DRIFT_FACTOR = 0.8; // Controls the maximum side-to-side drift (higher is more drift)
+	const SIDE_DRIFT_FACTOR = 0.6; // Controls the maximum side-to-side drift (higher is more drift)
 
 	let date = new Date();
     let day = date.getDate();
