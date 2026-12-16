@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		const size = Math.random() * (MAX_SIZE - MIN_SIZE) + MIN_SIZE;
 		const duration = Math.random() * (MAX_DURATION - MIN_DURATION) + MIN_DURATION;
 		const startX = Math.random() * 100; // Starting X position as percentage
+		const blur = (MAX_SIZE - size) /2;
 	
 		const flake = document.createElement("div");
 		flake.classList.add("snowflake");
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		flake.style.left = `${startX}vw`;
 		flake.style.animationDuration = `${duration}s`;
 		flake.style.animationDelay = `${randomDelay}s`; // FIX APPLIED HERE
+		flake.style.blur : `${blur}px`;
 	
 		// Store properties for the JS-controlled side drift
 		flake.size = size;
