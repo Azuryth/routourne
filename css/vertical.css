@@ -15,8 +15,18 @@
     visibility: hidden;
   }
   
+  #display {
+    flex-flow: row wrap;
+    
+    button {
+      margin-top: 0;
+      font-size: 3vw;
+    }
+  }
+  
   #noel {
     top: 0.5rem;
+    column-gap: 0.35rem;
   }
   
   .S {
@@ -40,5 +50,49 @@
       width: 1px !important; 
     } 
   }
+  
+  .light {
+    width: 0.2rem !important;
+    height: 0.4rem !important;;
+  }
+  
+  :where(.wheel) {
+    
+    &#main {
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    
+    }
+      
+    &#sandouiche, &#burger, &#pates {
+      top: 10%;
+      width: 60%;
+      height: 40%;
+      margin-left: -15%;
+      
+      ul {
+        li{
+          .label {
+            font-size: 3vw;
+          }
+        }
+      }
+ 
+    }
+      
+    &#sandouiche {
+      margin-top: 5%;
+    }
+  
+    &#burger {
+      margin-top: -60%;
+    }
+  
+    &#pates {
+      margin-top: -60%;
+    }
+  }
+
   
 }
