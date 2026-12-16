@@ -1,110 +1,73 @@
-document.addEventListener('DOMContentLoaded', function () {
-	var MAX_SNOW 		= 200;
-	var MAX_SNOW_SIZE 	= 7;
-	var MAX_SNOW_SPEED 	= 1;
+// --- SNOWFALL ATTRIBUTE VARIABLES ---
+const SNOWFLAKE_COUNT = 300; // Total number of snowflakes
+const MIN_SIZE = 1; // Minimum snowflake size (in pixels)
+const MAX_SIZE = 6; // Maximum snowflake size (in pixels)
+const MIN_DURATION = 4; // Minimum time to fall (in seconds) - faster fall
+const MAX_DURATION = 8; // Maximum time to fall (in seconds) - slower fall
+const SIDE_DRIFT_FACTOR = 1; // Controls the maximum side-to-side drift (higher is more drift)
 
-	snowStart();
+// --- END OF VARIABLES ---
 
-	function snowStart() {
-		createSnows();
-	}
+const snowContainer = document.querySelector(".snow");
+const flakes = [];
 
-	function createSnows() {
-		var container = $("#snow");
+/**
+ * Creates and initializes a single snowflake element.
+ * @returns {HTMLElement} The created snowflake element.
+ */
+function createSnowflake() {
+	const size = Math.random() * (MAX_SIZE - MIN_SIZE) + MIN_SIZE;
+	const duration = Math.random() * (MAX_DURATION - MIN_DURATION) + MIN_DURATION;
+	const startX = Math.random() * 100; // Starting X position as percentage
 
-		for (var i = 0; i < MAX_SNOW; i++) {
-			var appendItem	= getRandomItem(i);
-			container.append(appendItem);
+	const flake = document.createElement("div");
+	flake.classList.add("snowflake");
 
-			var animateItem = $(".snow" + String(i));
-			var randomTime 	= Math.random() * MAX_SNOW_SPEED;
-			goAnimate(animateItem, i, randomTime);
-			goAnimate2(animateItem);
-		};
+	// Calculate a negative delay up to the full duration.
+	// This starts the CSS animation part-way through its cycle,
+	// distributing flakes vertically from the very beginning.
+	const randomDelay = Math.random() * duration * -1;
 
-		console.log("// Create snows");
-	}
+	// Set initial size, position, and animation duration
+	flake.style.width = `${size}px`;
+	flake.style.height = `${size}px`;
+	flake.style.left = `${startX}vw`;
+	flake.style.animationDuration = `${duration}s`;
+	flake.style.animationDelay = `${randomDelay}s`; // FIX APPLIED HERE
 
-	function goAnimate(item, id, randomTime) {
-		TweenMax.to(item, randomTime, {css:{marginTop:"+=100"}, ease:Linear.easeNone, onComplete:function() { 
+	// Store properties for the JS-controlled side drift
+	flake.size = size;
+	flake.driftAmplitude = (size / MAX_SIZE) * SIDE_DRIFT_FACTOR; // Larger flakes drift more
+	flake.driftOffset = Math.random() * 2 * Math.PI; // Random starting point in the sine wave
+	flake.startX = startX;
 
-			var topPosition = item.css("margin-top").replace("px","");
+	snowContainer.appendChild(flake);
+	return flake;
+}
 
-			if (topPosition > $(window).height()) {
-				changePosition(item);
-				randomTime = Math.random() * MAX_SNOW_SPEED;
-				goAnimate(item, id, randomTime);
-			}
-			else {
-				goAnimate(item, id, randomTime);
-			}
-		}});
-	}
+/**
+ * Updates the side-to-side drift (X position) of all snowflakes.
+ * The drift is based on a sine wave for smooth, natural movement.
+ */
+function updateSnowfall() {
+	const time = Date.now() / 1000; // Current time in seconds
 
-	function goAnimate2(item) {
-		var directionTime 	= 1 + Math.floor( Math.random() * 5 );
-		var randomDirection = 1 + Math.floor( Math.random() * 4 );
-		var delayTime		= 1 + Math.floor( Math.random() * 3 );
-		if (randomDirection == 1){
-			TweenMax.to(item, directionTime, {css:{marginLeft:"+=100"}, ease:Linear.easeOut, onComplete:function() {
-				TweenMax.to(item, directionTime, {css:{marginLeft:"-=100"}, delay:delayTime, ease:Linear.easeOut, onComplete:function() { 
-					goAnimate2(item);
-				}});
-			}});
-		}
-		else if(randomDirection == 2)
-		{
-			TweenMax.to(item, directionTime, {css:{marginLeft:"-=100"}, ease:Linear.easeOut, onComplete:function() { 
-				TweenMax.to(item, directionTime, {css:{marginLeft:"+=100"}, delay:delayTime, ease:Linear.easeOut, onComplete:function() { 
-					goAnimate2(item);
-				}});
-			}});
-		}
-		else if(randomDirection == 3)
-		{
-			TweenMax.to(item, directionTime, {css:{marginLeft:"+=100"}, ease:Linear.easeOut, onComplete:function() { 
-				goAnimate2(item);
-			}});
-		}
-		else if(randomDirection == 4)
-		{
-			TweenMax.to(item, directionTime, {css:{marginLeft:"-=100"}, ease:Linear.easeOut, onComplete:function() { 
-				goAnimate2(item);
-			}});
-		}
-	}
+	flakes.forEach((flake) => {
+		// Calculate the new horizontal position using a sine wave
+		const drift = Math.sin(time + flake.driftOffset) * (flake.driftAmplitude * 5);
 
-	function changePosition(item) {
-		var _width 	= Math.floor( Math.random() * MAX_SNOW_SIZE );
-		var _height = _width;
-		var _blur 	= Math.floor( Math.random() * 5+2 );
-		var _left 	= Math.floor( Math.random() * ($(window).width() - _width) );
-		var _top 	= -$(window).height() + Math.floor( Math.random() * ($(window).height() - _height) );
+		// Apply the drift relative to the starting position
+		flake.style.left = `${flake.startX + drift}vw`;
+	});
 
-		item.css("width", _width);
-		item.css("height", _height);
-		item.css("margin-left", _left);
-		item.css("margin-top", _top);
-		item.css("-webkit-filter", "blur(" + String(_blur) + "px)");
-		item.css("-moz-filter", "blur(" + String(_blur) + "px)");
-		item.css("-o-filter", "blur(" + String(_blur) + "px)");
-		item.css("-ms-filter", "blur(" + String(_blur) + "px)");
-		item.css("filter", "blur(" + String(_blur) + "px)");
-	}
+	// Request the next frame for smooth animation
+	requestAnimationFrame(updateSnowfall);
+}
 
-	function getRandomItem(id) {
-		var _width 	= Math.floor( Math.random() * MAX_SNOW_SIZE );
-		var _height = _width;
-		var _blur 	= Math.floor( Math.random() * 5+2 );
-		var _left 	= Math.floor( Math.random() * ($(window).width() - _width) );
-		var _top 	= -$(window).height() + Math.floor( Math.random() * ($(window).height() - _height) );
-		var _id 	= id;
+// 1. Generate all the snowflakes
+for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
+	flakes.push(createSnowflake());
+}
 
-		return getSmallSnow(_width, _height, _blur, _left, _top, _id);
-	}
-
-	function getSmallSnow(width, height, blur, left, top, id) {
-		var item = "<div class='snow" + id + "' style='position:absolute; margin-left: " + left + "px; margin-top: " + top + "px; width: " + width + "px; height: " + height + "px; border-radius: 50%; background-color: white; -webkit-filter: blur(" + blur +"px); -moz-filter: blur(" + blur + "px); -o-filter: blur(" + blur + "px); -ms-filter: blur(" + blur + "px); filter: blur(" + blur + "px);'></div>"
-		return item;
-	}
-});
+// 2. Start the animation loop for the side drift
+updateSnowfall();
