@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		flake.style.left = `${startX}vw`;
 		flake.style.animationDuration = `${duration}s`;
 		flake.style.animationDelay = `${randomDelay}s`; // FIX APPLIED HERE
-		flake.style.blur = `${blur}px`;
+		flake.style.filter = `blur(${blur}px)`;
 	
 		// Store properties for the JS-controlled side drift
 		flake.size = size;
