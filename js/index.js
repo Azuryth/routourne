@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function toggleSupport() {
     if (supportDisplay) {
         document.getElementById("arm").style.transform = "rotate(104deg)";
-        document.getElementById("arm").style.top = "-60%";
+        document.getElementById("arm").style.top = "-70%";
         currentItem = "";
         supportDisplay = false;
     } else if (!supportDisplay) {
