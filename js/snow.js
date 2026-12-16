@@ -1,7 +1,4 @@
-$(document).ready(documentReady);
-
-function documentReady()
-{
+document.addEventListener('DOMContentLoaded', function () {
 	var MAX_SNOW 		= 200;
 	var MAX_SNOW_SIZE 	= 7;
 	var MAX_SNOW_SPEED 	= 1;
@@ -110,4 +107,4 @@ function documentReady()
 		var item = "<div class='snow" + id + "' style='position:absolute; margin-left: " + left + "px; margin-top: " + top + "px; width: " + width + "px; height: " + height + "px; border-radius: 50%; background-color: white; -webkit-filter: blur(" + blur +"px); -moz-filter: blur(" + blur + "px); -o-filter: blur(" + blur + "px); -ms-filter: blur(" + blur + "px); filter: blur(" + blur + "px);'></div>"
 		return item;
 	}
-}
+});
