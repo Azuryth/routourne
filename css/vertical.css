@@ -3,8 +3,9 @@
     flex-flow: column wrap;
   }
   
-  #main {
-    height:   
+  .led, .led:before, .led:after {
+    visibility: hidden;
+    animation: unset !important;;
   }
   
   #support {
@@ -17,10 +18,18 @@
   
   #display {
     flex-flow: row wrap;
+    top: 3%;
+    max-width: 90%;
     
     button {
       margin-top: 0;
       font-size: 3vw;
+    }
+    
+    p {
+      min-width: 100%;
+      font-size: 3vw;
+      padding-bottom: 1vw;
     }
   }
   
@@ -29,23 +38,12 @@
     column-gap: 0.35rem;
   }
   
-  .S {
-    --size: 0.8rem !important;
-  }
-  
-  .M {
-    --size: 0.9rem !important;
-  }
-  
-  .L {
-    --size: 1rem !important;
-  }
-  
-  .XL {
-    --size: 1.1rem !important;
+  .S, .M, .L, .XL {
+    --size: 0.5rem !important;
   }
   
   .ball {
+    visibility: hidden;
     &:after {
       width: 1px !important; 
     } 
@@ -94,5 +92,7 @@
     }
   }
 
-  
+  #vamp {
+    visibility: hidden;
+  }
 }
