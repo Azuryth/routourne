@@ -63,9 +63,12 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 	
 	// 1. Generate all the snowflakes
-	for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
-		flakes.push(createSnowflake());
-	}
+	if (month === 12 || (month === 1 && day < 7)) {
+		for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
+			flakes.push(createSnowflake());
+		}
+  }
+
 	// 2. Start the animation loop for the side drift
 	updateSnowfall();
 });
