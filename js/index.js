@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded', function () {
             toggleSupport();
         }
         } else if (currentItem.includes("Burger")) {
-            mp3Burger.play();
+            mp3King.play();
         toggleWheel("display", "burger");
         if (!supportDisplay) {
             toggleSupport();
