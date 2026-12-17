@@ -17,7 +17,10 @@ document.addEventListener('DOMContentLoaded', function () {
     let month = date.getMonth() + 1;
     const confettiColors = ["#d6a724", "#decea2", "#dbd6c8", "#e6c50e"];
 
-    var patates = new Audio('mp3/patates.mp3');
+    var mp3Patates = new Audio('mp3/patates.mp3');
+    var mp3Pates = new Audio('mp3/pates.mp3');
+    var mp3Pizza = new Audio('mp3/pizza.mp3');
+    var mp3Clap = new Audio('mp3/clap.mp3'); 
 
     var lights = document.getElementsByClassName("light");
 
@@ -325,7 +328,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         if (currentFixedItem.includes("Frites")) {
-            patates.play();
+            mp3Patates.play();
+        } else if (currentFixedItem.includes("Pizza")) {
+            mp3Pizza.play();
+        } else if (currentFixedItem.includes("Relance")) {
+            mp3Clap.play();
         }
 
         if (currentFixedItem.includes("Salade")) {
@@ -345,6 +352,7 @@ document.addEventListener('DOMContentLoaded', function () {
             toggleSupport();
         }
         } else if (currentItem.includes("Pâtes")) {
+            mp3Pates.play();
         toggleWheel("display", "pates");
         if (!supportDisplay) {
             toggleSupport();
