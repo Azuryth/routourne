@@ -20,6 +20,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var mp3Patates = new Audio('mp3/patates.mp3');
     var mp3Pates = new Audio('mp3/pates.mp3');
     var mp3Pizza = new Audio('mp3/pizza.mp3');
+    var mp3Boulette = new Audio('mp3/boulette.mp3');
+    var mp3King = new Audio('mp3/king.mp3');
+    var mp3Bourguignon = new Audio('mp3/bourguignon.mp3');
     var mp3Clap = new Audio('mp3/clap.mp3'); 
     var mp3Pauvres = new Audio('mp3/pauvres.mp3'); 
 
@@ -334,6 +337,10 @@ document.addEventListener('DOMContentLoaded', function () {
             mp3Pizza.play();
         } else if (currentFixedItem.includes("Sushis")) {
             mp3Pauvres.play();
+        } else if (currentFixedItem.includes("boulette")) {
+            mp3Boulette.play();
+        } else if (currentFixedItem.includes("Poke")) {
+            mp3Bourguignon.play();
         } else if (currentFixedItem.includes("Relance")) {
             mp3Clap.play();
         }
@@ -350,6 +357,7 @@ document.addEventListener('DOMContentLoaded', function () {
             toggleSupport();
         }
         } else if (currentItem.includes("Burger")) {
+            mp3Burger.play();
         toggleWheel("display", "burger");
         if (!supportDisplay) {
             toggleSupport();
