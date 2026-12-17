@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
     let month = date.getMonth() + 1;
     const confettiColors = ["#d6a724", "#decea2", "#dbd6c8", "#e6c50e"];
 
+    var patates = new Audio('mp3/patates.mp3');
+
     var lights = document.getElementsByClassName("light");
 
     function noAnimation(classArray) {
@@ -320,6 +322,10 @@ document.addEventListener('DOMContentLoaded', function () {
         !currentFixedItem.includes("On jeûne")
         ) {
         blinkCurrent(currentIndex);
+        }
+
+        if (currentFixedItem.includes("Frites") {
+            patates.play();
         }
 
         if (currentFixedItem.includes("Salade")) {
