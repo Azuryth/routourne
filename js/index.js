@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function () {
         blinkCurrent(currentIndex);
         }
 
-        if (currentFixedItem.includes("Frites") {
+        if (currentFixedItem.includes("Frites")) {
             patates.play();
         }
 
