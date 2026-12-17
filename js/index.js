@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var mp3Pates = new Audio('mp3/pates.mp3');
     var mp3Pizza = new Audio('mp3/pizza.mp3');
     var mp3Clap = new Audio('mp3/clap.mp3'); 
+    var mp3Pauvres = new Audio('mp3/pauvres.mp3'); 
 
     var lights = document.getElementsByClassName("light");
 
@@ -331,6 +332,8 @@ document.addEventListener('DOMContentLoaded', function () {
             mp3Patates.play();
         } else if (currentFixedItem.includes("Pizza")) {
             mp3Pizza.play();
+        } else if (currentFixedItem.includes("Sushis")) {
+            mp3Pauvres.play();
         } else if (currentFixedItem.includes("Relance")) {
             mp3Clap.play();
         }
