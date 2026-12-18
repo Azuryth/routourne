@@ -19,10 +19,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var mp3Patates = new Audio('mp3/patates.mp3');
     var mp3Pates = new Audio('mp3/pates.mp3');
+    var mp3Sandwich = new Audio('mp3/sandwich.mp3');
     var mp3Pizza = new Audio('mp3/pizza.mp3');
     var mp3Boulette = new Audio('mp3/boulette.mp3');
     var mp3King = new Audio('mp3/king.mp3');
     var mp3Bourguignon = new Audio('mp3/bourguignon.mp3');
+    var mp3Chips = new Audio('mp3/chips.mp3');
     var mp3Clap = new Audio('mp3/clap.mp3'); 
     var mp3Pauvres = new Audio('mp3/pauvres.mp3'); 
 
@@ -341,6 +343,8 @@ document.addEventListener('DOMContentLoaded', function () {
             mp3Boulette.play();
         } else if (currentFixedItem.includes("Poke")) {
             mp3Bourguignon.play();
+        } else if (currentFixedItem.includes("Tacos")) {
+            mp3Chips.play();
         } else if (currentFixedItem.includes("Relance")) {
             mp3Clap.play();
         }
@@ -352,6 +356,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelector("button#main-btn").click();
         }
         } else if (currentItem.includes("Sandouiche")) {
+            mp3Sandwich.play();
         toggleWheel("display", "sandouiche");
         if (!supportDisplay) {
             toggleSupport();
