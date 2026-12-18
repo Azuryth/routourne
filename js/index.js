@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let month = date.getMonth() + 1;
     const confettiColors = ["#d6a724", "#decea2", "#dbd6c8", "#e6c50e"];
 
+    var mp3Coin = new Audio('mp3/coin.mp3');
     var mp3Patates = new Audio('mp3/patates.mp3');
     var mp3Pates = new Audio('mp3/pates.mp3');
     var mp3Sandwich = new Audio('mp3/sandwich.mp3');
@@ -120,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (animation) {
         animation.cancel(); // Reset the animation if it already exists
         }
-
+        mp3Coin.play();
         const randomAdditionalDegrees = Math.random() * 360 + 1800;
 
         currentButton = event.target.parentElement.id;
