@@ -151,7 +151,7 @@ a {
 :where(.wheel) {
   li {
     animation-name: font-color;
-    animation-delay: var(--led-delay);
+    animation-duration: var(--led-delay);
     animation-timing-function: steps(2, end);
     animation-iteration-count: infinite;
   }
@@ -487,7 +487,7 @@ a {
   width: 0vw;
   height: 0vw;
   animation-name: inherit;
-  animation-delay: inherit;
+  animation-duration: inherit;
   animation-timing-function: inherit;
   animation-iteration-count: inherit;
   --led-color-main: yellow;
@@ -502,7 +502,7 @@ a {
 
     &:before, &:after {
       animation-name: inherit;
-      animation-delay: inherit;
+      animation-duration: inherit;
       animation-timing-function: inherit;
       animation-iteration-count: inherit;
       --led-color-main: chartreuse;
@@ -528,7 +528,7 @@ a {
     &.reverse {
       &:before, &:after {
         animation-name: inherit;
-        animation-delay: inherit;
+        animation-duration: inherit;
         animation-timing-function: inherit;
         animation-iteration-count: inherit;
         --led-color-main: yellow;
@@ -547,7 +547,7 @@ a {
 
   &.reverse {
     animation-name: inherit;
-    animation-delay: inherit;
+    animation-duration: inherit;
     animation-timing-function: inherit;
     animation-iteration-count: inherit;
     --led-color-main: chartreuse;
