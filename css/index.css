@@ -768,6 +768,36 @@ a {
   }
 }
 
+@keyframes font-selected {
+  0% {
+    color: red;
+    text-shadow: red 0 0 5px,
+      red 0 0 10px,
+      red 0 0 15px,
+      red 0 0 20px,
+      red 0 0 25px;
+  }
+
+  49% {
+    color: red;
+    text-shadow: red 0 0 5px,
+      red 0 0 10px,
+      red 0 0 15px,
+      red 0 0 20px,
+      red 0 0 25px;
+  }
+
+  50% {
+    color: black;
+    text-shadow: transparent;
+  }
+
+  100% {
+    color: black;
+    text-shadow: vtransparent;
+  }
+}
+
 @keyframes move {
   0% {
     clip-path: polygon(25% 0%, 31% 0%, 32% 100%, 5% 100%);
