@@ -263,6 +263,10 @@ a {
           position: absolute;
           left: 2vw;
           font-size: 5vw;
+          animation-name: inherit;
+          animation-duration: inherit;
+          animation-timing-function: inherit;
+          animation-iteration-count: inherit;
           --led-color-main: yellow;
           --led-color-main-halo: yellow;
           --led-color-sec: white;
