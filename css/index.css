@@ -527,15 +527,6 @@ a {
       left: -0.9vw;
       content: "·";
     }
-
-    &.reverse {
-      &:before, &:after {
-        --led-color-main: yellow !important;
-        --led-color-main-halo: yellow !important;
-        --led-color-sec: white !important;
-        --led-color-sec-halo: white !important;
-      }
-    }
   }
 
   &.right {
@@ -549,6 +540,12 @@ a {
     --led-color-main-halo: chartreuse !important;
     --led-color-sec: lightcyan !important;
     --led-color-sec-halo: lightcyan !important;
+    &:before, &:after {
+      --led-color-main: yellow !important;
+      --led-color-main-halo: yellow !important;
+      --led-color-sec: white !important;
+      --led-color-sec-halo: white !important;
+    }
   }
 }
 
