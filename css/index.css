@@ -152,7 +152,7 @@ a {
   li {
     animation-name: font-color;
     animation-duration: var(--led-delay);
-    animation-timing-function: steps(2, end);
+    animation-timing-function: steps(1, end);
     animation-iteration-count: infinite;
   }
   
@@ -263,7 +263,7 @@ a {
           position: absolute;
           left: 2vw;
           font-size: 5vw;
-          animation: font-color var(--led-delay) steps(2, end) infinite;
+          animation: font-color var(--led-delay) steps(1, end) infinite;
         }
 
         &::before {
@@ -501,10 +501,6 @@ a {
     font-size: 5vw;
 
     &:before, &:after {
-      animation-name: inherit;
-      animation-duration: inherit;
-      animation-timing-function: inherit;
-      animation-iteration-count: inherit;
       --led-color-main: chartreuse;
       --led-color-main-halo: chartreuse;
       --led-color-sec: lightcyan;
@@ -527,10 +523,6 @@ a {
 
     &.reverse {
       &:before, &:after {
-        animation-name: inherit;
-        animation-duration: inherit;
-        animation-timing-function: inherit;
-        animation-iteration-count: inherit;
         --led-color-main: yellow;
         --led-color-main-halo: yellow;
         --led-color-sec: white;
@@ -546,10 +538,6 @@ a {
   }
 
   &.reverse {
-    animation-name: inherit;
-    animation-duration: inherit;
-    animation-timing-function: inherit;
-    animation-iteration-count: inherit;
     --led-color-main: chartreuse;
     --led-color-main-halo: chartreuse;
     --led-color-sec: lightcyan;
