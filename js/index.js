@@ -88,7 +88,12 @@ document.addEventListener('DOMContentLoaded', function () {
     let originalColor = window
         .getComputedStyle(document.getElementById(currentFixedIndex).parentElement)
         .getPropertyValue("background-color");
+    let originalAnimation = window
+        .getComputedStyle(document.getElementById(currentFixedIndex).parentElement)
+        .getPropertyValue("animation-name");
 
+    document.getElementById(currentFixedIndex).parentElement.style.animationName = "font-selected"
+        
     const blinkInterval = setInterval(() => {
         document.getElementById(currentFixedIndex).parentElement.style.background =
         document.getElementById(currentFixedIndex).parentElement.style
@@ -101,6 +106,8 @@ document.addEventListener('DOMContentLoaded', function () {
         clearInterval(blinkInterval);
         document.getElementById(currentFixedIndex).parentElement.style.background =
         originalColor;
+        document.getElementById(currentFixedIndex).parentElement.style.animationName =
+        originalAnimation;
     }, 1500);
     }
 
