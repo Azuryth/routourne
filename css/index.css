@@ -497,22 +497,25 @@ a {
   animation-duration: inherit;
   animation-timing-function: inherit;
   animation-iteration-count: inherit;
-  --led-color-main: yellow;
-  --led-color-main-halo: yellow;
-  --led-color-sec: white;
-  --led-color-sec-halo: white;
 
-  &.left {
-    left: -2.7vw;
-    top: -3vw;
-    font-size: 5vw;
-
+  &:not(.reverse) {
+    --led-color-main: yellow;
+    --led-color-main-halo: yellow;
+    --led-color-sec: white;
+    --led-color-sec-halo: white;  
+    
     &:before, &:after {
       --led-color-main: chartreuse !important;
       --led-color-main-halo: chartreuse !important;
       --led-color-sec: lightcyan !important;
       --led-color-sec-halo: lightcyan !important;
     }
+  }
+
+  &.left {
+    left: -2.7vw;
+    top: -3vw;
+    font-size: 5vw;
     
     &:before {
       position: relative;
@@ -540,6 +543,7 @@ a {
     --led-color-main-halo: chartreuse !important;
     --led-color-sec: lightcyan !important;
     --led-color-sec-halo: lightcyan !important;
+    
     &:before, &:after {
       --led-color-main: yellow !important;
       --led-color-main-halo: yellow !important;
