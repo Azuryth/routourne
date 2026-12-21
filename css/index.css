@@ -1,14 +1,6 @@
 html {
   overflow-x: hidden;
   overflow-y: auto;
-  --led-color-main-1: yellow;
-  --led-color-main-1-halo: yellow;
-  --led-color-main-2: lightcyan;
-  --led-color-main-2-halo: lightcyan;
-  --led-color-sec-1: white /*#ff26de*/;
-  --led-color-sec-1-halo: white;
-  --led-color-sec-2: chartreuse /*#ff9326*/;
-  --led-color-sec-2-halo: chartreuse;
   --led-delay: 800ms;
 }
 
@@ -157,6 +149,13 @@ a {
 /* -- Wheels -- */
 
 :where(.wheel) {
+  li {
+    animation-name: font-color;
+    animation-delay: var(--led-delay);
+    animation-timing-function: steps(2, end);
+    animation-iteration-count: infinite;
+  }
+  
   &#main {
     left: 30%;
     width: 40%;
@@ -474,23 +473,48 @@ a {
     font-size: 0.3vw;
   }
 }
+  /*--led-color-main-1: yellow;
+  --led-color-main-1-halo: yellow;
+  --led-color-main-2: lightcyan;
+  --led-color-main-2-halo: lightcyan;
+  --led-color-sec-1: white;
+  --led-color-sec-1-halo: white;
+  --led-color-sec-2: chartreuse;
+  --led-color-sec-2-halo: chartreuse;*/
 
 .led {
   position: relative;
   width: 0vw;
   height: 0vw;
-  animation: font-color var(--led-delay) steps(2, end) infinite;
+  animation-name: inherit;
+  animation-delay: inherit;
+  animation-timing-function: inherit;
+  animation-iteration-count: inherit;
+  --led-color-main: yellow;
+  --led-color-main-halo: yellow;
+  --led-color-sec: white;
+  --led-color-sec-halo: white;
 
   &.left {
     left: -2.7vw;
     top: -3vw;
     font-size: 5vw;
 
+    &:before, &:after {
+      animation-name: inherit;
+      animation-delay: inherit;
+      animation-timing-function: inherit;
+      animation-iteration-count: inherit;
+      --led-color-main: chartreuse;
+      --led-color-main-halo: chartreuse;
+      --led-color-sec: lightcyan;
+      --led-color-sec-halo: lightcyan;
+    }
+    
     &:before {
       position: relative;
       top: calc(-33.6vw / var(--_items-main));
       left: 1.3vw;
-      animation: font-reverse var(--led-delay) steps(2, end) infinite;
       content: "·";
     }
 
@@ -498,17 +522,19 @@ a {
       position: relative;
       top: calc(33.6vw / var(--_items-main));
       left: -0.9vw;
-      animation: font-reverse var(--led-delay) steps(2, end) infinite;
       content: "·";
     }
 
     &.reverse {
-      &:before {
-        animation: font-color var(--led-delay) steps(2, end) infinite;
-      }
-
-      &:after {
-        animation: font-color var(--led-delay) steps(2, end) infinite;
+      &:before, &:after {
+        animation-name: inherit;
+        animation-delay: inherit;
+        animation-timing-function: inherit;
+        animation-iteration-count: inherit;
+        --led-color-main: yellow;
+        --led-color-main-halo: yellow;
+        --led-color-sec: white;
+        --led-color-sec-halo: white;
       }
     }
   }
@@ -520,7 +546,14 @@ a {
   }
 
   &.reverse {
-    animation: font-reverse var(--led-delay) steps(2, end) infinite;
+    animation-name: inherit;
+    animation-delay: inherit;
+    animation-timing-function: inherit;
+    animation-iteration-count: inherit;
+    --led-color-main: chartreuse;
+    --led-color-main-halo: chartreuse;
+    --led-color-sec: lightcyan;
+    --led-color-sec-halo: lightcyan;
   }
 }
 
@@ -702,69 +735,35 @@ a {
 
 @keyframes font-color {
   0% {
-    color: var(--led-color-sec-1);
-    text-shadow: var(--led-color-sec-1-halo) 0 0 5px,
-      var(--led-color-sec-1-halo) 0 0 10px, var(--led-color-sec-1-halo) 0 0 15px,
-      var(--led-color-sec-1-halo) 0 0 20px, var(--led-color-sec-1-halo) 0 0 25px;
+    color: var(--led-color-sec);
+    text-shadow: var(--led-color-sec-halo) 0 0 5px,
+      var(--led-color-sec-halo) 0 0 10px, var(--led-color-sec-halo) 0 0 15px,
+      var(--led-color-sec-halo) 0 0 20px, var(--led-color-sec-halo) 0 0 25px;
   }
 
   49% {
-    color: var(--led-color-sec-1);
-    text-shadow: var(--led-color-sec-1-halo) 0 0 5px,
-      var(--led-color-sec-1-halo) 0 0 10px, var(--led-color-sec-1-halo) 0 0 15px,
-      var(--led-color-sec-1-halo) 0 0 20px, var(--led-color-sec-1-halo) 0 0 25px;
+    color: var(--led-color-sec);
+    text-shadow: var(--led-color-sec-halo) 0 0 5px,
+      var(--led-color-sec-halo) 0 0 10px, var(--led-color-sec-halo) 0 0 15px,
+      var(--led-color-sec-halo) 0 0 20px, var(--led-color-sec-halo) 0 0 25px;
   }
 
   50% {
-    color: var(--led-color-main-1);
-    text-shadow: var(--led-color-main-1-halo) 0 0 5px,
-      var(--led-color-main-1-halo) 0 0 10px,
-      var(--led-color-main-1-halo) 0 0 15px,
-      var(--led-color-main-1-halo) 0 0 20px,
-      var(--led-color-main-1-halo) 0 0 25px;
+    color: var(--led-color-main);
+    text-shadow: var(--led-color-main-halo) 0 0 5px,
+      var(--led-color-main-halo) 0 0 10px,
+      var(--led-color-main-halo) 0 0 15px,
+      var(--led-color-main-halo) 0 0 20px,
+      var(--led-color-main-halo) 0 0 25px;
   }
 
   100% {
-    color: var(--led-color-main-1);
-    text-shadow: var(--led-color-main-1-halo) 0 0 5px,
-      var(--led-color-main-1-halo) 0 0 10px,
-      var(--led-color-main-1-halo) 0 0 15px,
-      var(--led-color-main-1-halo) 0 0 20px,
-      var(--led-color-main-1-halo) 0 0 25px;
-  }
-}
-
-@keyframes font-reverse {
-  0% {
-    color: var(--led-color-main-2);
-    text-shadow: var(--led-color-main-2-halo) 0 0 5px,
-      var(--led-color-main-2-halo) 0 0 10px,
-      var(--led-color-main-2-halo) 0 0 15px,
-      var(--led-color-main-2-halo) 0 0 20px,
-      var(--led-color-main-2-halo) 0 0 25px;
-  }
-
-  49% {
-    color: var(--led-color-main-2);
-    text-shadow: var(--led-color-main-2-halo) 0 0 5px,
-      var(--led-color-main-2-halo) 0 0 10px,
-      var(--led-color-main-2-halo) 0 0 15px,
-      var(--led-color-main-2-halo) 0 0 20px,
-      var(--led-color-main-2-halo) 0 0 25px;
-  }
-
-  50% {
-    color: var(--led-color-sec-2);
-    text-shadow: var(--led-color-sec-2-halo) 0 0 5px,
-      var(--led-color-sec-2-halo) 0 0 10px, var(--led-color-sec-2-halo) 0 0 15px,
-      var(--led-color-sec-2-halo) 0 0 20px, var(--led-color-sec-2-halo) 0 0 25px;
-  }
-
-  100% {
-    color: var(--led-color-sec-2);
-    text-shadow: var(--led-color-sec-2-halo) 0 0 5px,
-      var(--led-color-sec-2-halo) 0 0 10px, var(--led-color-sec-2-halo) 0 0 15px,
-      var(--led-color-sec-2-halo) 0 0 20px, var(--led-color-sec-2-halo) 0 0 25px;
+    color: var(--led-color-main);
+    text-shadow: var(--led-color-main-halo) 0 0 5px,
+      var(--led-color-main-halo) 0 0 10px,
+      var(--led-color-main-halo) 0 0 15px,
+      var(--led-color-main-halo) 0 0 20px,
+      var(--led-color-main-halo) 0 0 25px;
   }
 }
 
