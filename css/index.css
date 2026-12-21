@@ -508,10 +508,10 @@ a {
     font-size: 5vw;
 
     &:before, &:after {
-      --led-color-main: chartreuse;
-      --led-color-main-halo: chartreuse;
-      --led-color-sec: lightcyan;
-      --led-color-sec-halo: lightcyan;
+      --led-color-main: chartreuse !important;
+      --led-color-main-halo: chartreuse !important;
+      --led-color-sec: lightcyan !important;
+      --led-color-sec-halo: lightcyan !important;
     }
     
     &:before {
@@ -530,10 +530,10 @@ a {
 
     &.reverse {
       &:before, &:after {
-        --led-color-main: yellow;
-        --led-color-main-halo: yellow;
-        --led-color-sec: white;
-        --led-color-sec-halo: white;
+        --led-color-main: yellow !important;
+        --led-color-main-halo: yellow !important;
+        --led-color-sec: white !important;
+        --led-color-sec-halo: white !important;
       }
     }
   }
@@ -545,10 +545,10 @@ a {
   }
 
   &.reverse {
-    --led-color-main: chartreuse;
-    --led-color-main-halo: chartreuse;
-    --led-color-sec: lightcyan;
-    --led-color-sec-halo: lightcyan;
+    --led-color-main: chartreuse !important;
+    --led-color-main-halo: chartreuse !important;
+    --led-color-sec: lightcyan !important;
+    --led-color-sec-halo: lightcyan !important;
   }
 }
 
