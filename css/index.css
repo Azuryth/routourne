@@ -762,24 +762,6 @@ a {
   }
 }
 
-@keyframes font-selected {
-  0% {
-    color: red;
-  }
-
-  49% {
-    color: red;
-  }
-
-  50% {
-    color: white;
-  }
-
-  100% {
-    color: white;
-  }
-}
-
 @keyframes move {
   0% {
     clip-path: polygon(25% 0%, 31% 0%, 32% 100%, 5% 100%);
