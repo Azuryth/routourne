@@ -263,7 +263,10 @@ a {
           position: absolute;
           left: 2vw;
           font-size: 5vw;
-          animation: font-color var(--led-delay) steps(1, end) infinite;
+          --led-color-main: yellow;
+          --led-color-main-halo: yellow;
+          --led-color-sec: white;
+          --led-color-sec-halo: white;
         }
 
         &::before {
@@ -776,12 +779,20 @@ a {
 
   50% {
     color: black;
-    text-shadow: transparent;
+    text-shadow: transparent 0 0 5px,
+      transparent 0 0 10px,
+      transparent 0 0 15px,
+      transparent 0 0 20px,
+      transparent 0 0 25px;
   }
 
   100% {
     color: black;
-    text-shadow: transparent;
+    text-shadow: transparent 0 0 5px,
+      transparent 0 0 10px,
+      transparent 0 0 15px,
+      transparent 0 0 20px,
+      transparent 0 0 25px;
   }
 }
 
