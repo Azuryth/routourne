@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var mp3King = new Audio('mp3/king.mp3');
     var mp3Bourguignon = new Audio('mp3/bourguignon.mp3');
     var mp3Chips = new Audio('mp3/chips.mp3');
+    var mp3Fin = new Audio('mp3/fin.mp3');
     var mp3Clap = new Audio('mp3/clap.mp3'); 
     var mp3Pauvres = new Audio('mp3/pauvres.mp3'); 
 
@@ -346,7 +347,9 @@ document.addEventListener('DOMContentLoaded', function () {
             mp3Bourguignon.play();
         } else if (currentFixedItem.includes("Tacos")) {
             mp3Chips.play();
-        } else if (currentFixedItem.includes("Relance")) {
+        } else if (currentFixedItem.includes("Sothy")) {
+            mp3Fin.play();
+        } else if (currentFixedItem.includes("Cat's")) {
             mp3Clap.play();
         }
 
