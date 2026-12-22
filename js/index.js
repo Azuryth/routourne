@@ -38,9 +38,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var lights = document.getElementsByClassName("light");
 
     function noAnimation(classArray) {
-    for (var i = 0, len = classArray.length; i < len; i++) {
+      for (var i = 0, len = classArray.length; i < len; i++) {
         classArray[i].style["animation"] = "none";
-    }
+      }
     }
 
     if (month === 12 || (month === 1 && day < 7)) {
@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
         animation.cancel(); // Reset the animation if it already exists
         }
         const randomSound = launchArray[Math.floor(Math.random() * launchArray.length)];
+        console.log(randomSound);
         `${randomSound}`.play();
         const randomAdditionalDegrees = Math.random() * 360 + 1800;
 
