@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         const randomSound = launchArray[Math.floor(Math.random() * launchArray.length)];
         console.log(randomSound);
-        `${randomSound}`.play();
+        randomSound.toString().play();
         const randomAdditionalDegrees = Math.random() * 360 + 1800;
 
         currentButton = event.target.parentElement.id;
