@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
         animation.cancel(); // Reset the animation if it already exists
         }
         const randomSound = launchArray[Math.floor(Math.random() * launchArray.length)];
-        randomSound.play();
+        `${randomSound}`.play();
         const randomAdditionalDegrees = Math.random() * 360 + 1800;
 
         currentButton = event.target.parentElement.id;
