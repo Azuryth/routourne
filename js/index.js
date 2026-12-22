@@ -17,10 +17,6 @@ document.addEventListener('DOMContentLoaded', function () {
     let month = date.getMonth() + 1;
     const confettiColors = ["#d6a724", "#decea2", "#dbd6c8", "#e6c50e"];
 
-    var mp3Coin = new Audio('mp3/coin.mp3');
-    var mp3Honk = new Audio('mp3/honk.mp3');
-    var mp3Blarh = new Audio('mp3/blarh.mp3');
-    var mp3Ouhou = new Audio('mp3/ouhou.mp3');
     var mp3Patates = new Audio('mp3/patates.mp3');
     var mp3Pates = new Audio('mp3/pates.mp3');
     var mp3Sandwich = new Audio('mp3/sandwich.mp3');
@@ -33,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var mp3Clap = new Audio('mp3/clap.mp3'); 
     var mp3Pauvres = new Audio('mp3/pauvres.mp3'); 
 
-    var launchArray = ['mp3Coin', 'mp3Honk', 'mp3Blarh', 'mp3Ouhou'];
+    var launchArray = ['mp3/coin.mp3', 'mp3/honk.mp3', 'mp3/blarh.mp3', 'mp3/ouhou.mp3'];
 
     var lights = document.getElementsByClassName("light");
 
@@ -127,8 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (animation) {
         animation.cancel(); // Reset the animation if it already exists
         }
-        var randomSound = launchArray[Math.floor(Math.random() * launchArray.length)];
-        console.log(randomSound);
+        const randomSound = new Audio(launchArray[Math.floor(Math.random() * launchArray.length)]);
         randomSound.play();
         const randomAdditionalDegrees = Math.random() * 360 + 1800;
 
