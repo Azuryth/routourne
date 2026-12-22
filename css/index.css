@@ -505,6 +505,9 @@ a {
     --led-color-sec-halo: white;  
     
     &:before, &:after {
+      animation-name: inherit;
+      animation-duration: inherit;
+      animation-iteration-count: inherit;
       --led-color-main: chartreuse !important;
       --led-color-main-halo: chartreuse !important;
       --led-color-sec: lightcyan !important;
@@ -545,6 +548,9 @@ a {
     --led-color-sec-halo: lightcyan !important;
     
     &:before, &:after {
+      animation-name: inherit;
+      animation-duration: inherit;
+      animation-iteration-count: inherit;
       --led-color-main: yellow !important;
       --led-color-main-halo: yellow !important;
       --led-color-sec: white !important;
