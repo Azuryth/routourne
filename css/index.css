@@ -154,6 +154,10 @@ a {
     animation-duration: var(--led-delay);
     animation-timing-function: steps(1, end);
     animation-iteration-count: infinite;
+
+    .label {
+     text-shadow: none;
+    }
   }
   
   &#main {
