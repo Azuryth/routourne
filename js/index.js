@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById(currentFixedIndex).parentElement.style.background =
       originalColor;
       
-      for (var i in parts) {
+      for (var i = 0; i < parts.length; i++) {
           parts[i].style.animationName = 'font-color';
       }
     }, 1500);
