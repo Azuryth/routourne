@@ -493,14 +493,6 @@ a {
     font-size: 0.3vw;
   }
 }
-  /*--led-color-main-1: yellow;
-  --led-color-main-1-halo: yellow;
-  --led-color-main-2: lightcyan;
-  --led-color-main-2-halo: lightcyan;
-  --led-color-sec-1: white;
-  --led-color-sec-1-halo: white;
-  --led-color-sec-2: chartreuse;
-  --led-color-sec-2-halo: chartreuse;*/
 
 .led {
   position: relative;
@@ -780,7 +772,7 @@ a {
   }
 }
 
-@keyframes font-red {
+/*@keyframes font-red {
   0% {
     color: red;
     text-shadow: red 0 0 5px,
@@ -794,7 +786,7 @@ a {
       red 0 0 10px, red 0 0 15px,
       red 0 0 20px, red 0 0 25px;
   }
-}
+}*/
 
 @keyframes move {
   0% {
