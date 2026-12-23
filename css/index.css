@@ -155,13 +155,13 @@ a {
     animation-timing-function: steps(1, end);
     animation-iteration-count: infinite;
 
+    &::before, &::after {
+      color: transparent;
+    }
+
     .label {
       text-shadow: none;
       color: black;
-
-      &:before, &:after {
-        color: transparent;
-      }
     }
   }
   
