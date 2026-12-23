@@ -92,13 +92,13 @@ document.addEventListener('DOMContentLoaded', function () {
         .getComputedStyle(document.getElementById(currentFixedIndex).parentElement)
         .getPropertyValue("background-color");
 
-      var parts = document.getElementById(wheel).getElementsByClassName('part')
+      //var parts = document.getElementById(wheel).getElementsByClassName('part')
 
-      for (var i = 0; i < parts.length; i++) {
-          parts[i].style.animationName = 'unset';
-      }
+      //for (var i = 0; i < parts.length; i++) {
+          //parts[i].style.animationName = 'unset';
+      //}
 
-      document.getElementById(currentFixedIndex).parentElement.style.animationName = 'font-red'
+      //document.getElementById(currentFixedIndex).parentElement.style.animationName = 'font-red'
       
       const blinkInterval = setInterval(() => {
         document.getElementById(currentFixedIndex).parentElement.style.background =
@@ -113,9 +113,9 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById(currentFixedIndex).parentElement.style.background =
       originalColor;
       
-      for (var i = 0; i < parts.length; i++) {
-          parts[i].style.animationName = 'font-color';
-      }
+      //for (var i = 0; i < parts.length; i++) {
+          //parts[i].style.animationName = 'font-color';
+      //}
     }, 1500);
     }
 
