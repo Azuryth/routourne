@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let currentIndex;
     let currentItem = "";
     let currentButton;
+    let currentWheel;
     let supportDisplay;
     let wheelDisplayed = "false";
     let date = new Date();
@@ -86,12 +87,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     }
 
-    function blinkCurrent(currentFixedIndex) {
-    let originalColor = window
+    function blinkCurrent(currentFixedIndex, wheel) {
+      let originalColor = window
         .getComputedStyle(document.getElementById(currentFixedIndex).parentElement)
         .getPropertyValue("background-color");
-        
-    const blinkInterval = setInterval(() => {
+
+      var parts = document.getElementById(wheel).getElementsByClassName('part')
+
+      for (var i in parts) {
+          parts[i].style.animationName = 'unset';
+      }
+
+      document.getElementById(currentFixedIndex).parentElement.style.animationName = 'font-red'
+      
+      const blinkInterval = setInterval(() => {
         document.getElementById(currentFixedIndex).parentElement.style.background =
         document.getElementById(currentFixedIndex).parentElement.style
             .background === "linen"
@@ -100,9 +109,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 150);
 
     setTimeout(() => {
-        clearInterval(blinkInterval);
-        document.getElementById(currentFixedIndex).parentElement.style.background =
-        originalColor;
+      clearInterval(blinkInterval);
+      document.getElementById(currentFixedIndex).parentElement.style.background =
+      originalColor;
+      
+      for (var i in parts) {
+          parts[i].style.animationName = 'font-color';
+      }
     }, 1500);
     }
 
@@ -136,6 +149,9 @@ document.addEventListener('DOMContentLoaded', function () {
         ) {
         currentButton = event.target.id;
         }
+        
+        currentWheel = currentButton.slice(0,-4);
+      
         let previousEndDegree;
         if (currentButton === "main-btn") {
         previousEndDegree = previousEndDegreeMain;
@@ -288,19 +304,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
     sandouicheButton.addEventListener("click", () => {
     setTimeout(function () {
-        blinkCurrent(currentIndex);
+        blinkCurrent(currentIndex, currentWheel);
     }, duration);
     });
 
     burgerButton.addEventListener("click", () => {
     setTimeout(function () {
-        blinkCurrent(currentIndex);
+        blinkCurrent(currentIndex, currentWheel);
     }, duration);
     });
 
     patesButton.addEventListener("click", () => {
     setTimeout(function () {
-        blinkCurrent(currentIndex);
+        blinkCurrent(currentIndex, currentWheel);
     }, duration);
     });
 
@@ -334,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
         !currentFixedItem.includes("Salade") &&
         !currentFixedItem.includes("On jeûne")
         ) {
-        blinkCurrent(currentIndex);
+        blinkCurrent(currentIndex, currentWheel);
         }
 
         if (currentFixedItem.includes("Frites")) {
