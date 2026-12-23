@@ -156,7 +156,8 @@ a {
     animation-iteration-count: infinite;
 
     .label {
-     text-shadow: none;
+      text-shadow: none;
+      color: black;
     }
   }
   
