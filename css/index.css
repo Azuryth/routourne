@@ -493,6 +493,7 @@ a {
   position: relative;
   width: 0vw;
   height: 0vw;
+  color: transparent;
   animation-name: inherit;
   animation-duration: inherit;
   animation-timing-function: inherit;
@@ -770,14 +771,14 @@ a {
   0% {
     color: red;
     text-shadow: red 0 0 5px,
-      red, red 0 0 15px,
+      red 0 0 10px, red 0 0 15px,
       red 0 0 20px, red 0 0 25px;
   }
 
   100% {
     color: red;
     text-shadow: red 0 0 5px,
-      red, red 0 0 15px,
+      red 0 0 10px, red 0 0 15px,
       red 0 0 20px, red 0 0 25px;
   }
 }
