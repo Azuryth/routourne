@@ -287,6 +287,10 @@ a {
 
         .label {
           font-size: 1vw;
+
+          &::before, &::after {
+            color: transparent;
+          }
         }
         padding-left: 1vw;
       }
