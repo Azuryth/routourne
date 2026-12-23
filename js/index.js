@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var parts = document.getElementById(wheel).getElementsByClassName('part')
 
-      for (var i in parts) {
+      for (var i = 0; i < parts.length; i++) {
           parts[i].style.animationName = 'unset';
       }
 
