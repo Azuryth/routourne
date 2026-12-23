@@ -158,6 +158,10 @@ a {
     .label {
       text-shadow: none;
       color: black;
+
+      &:before, &:after {
+        color: transparent;
+      }
     }
   }
   
